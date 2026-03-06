@@ -1,0 +1,29 @@
+{
+  "name": "web-dev-pro",
+  "version": "1.0.0",
+  "description": "Web Dev Pro - Full-stack service website (Client + Server)",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=client\" \"npm run dev --workspace=server\"",
+    "dev:client": "npm run start --workspace=client",
+    "dev:server": "npm run dev --workspace=server",
+    "build": "npm run build --workspace=client && npm run build --workspace=server",
+    "start": "npm start --workspace=server",
+    "install:all": "npm install && npm install --workspace=client && npm install --workspace=server"
+  },
+  "keywords": [
+    "react",
+    "express",
+    "mongodb",
+    "service-website"
+  ],
+  "author": "Web Dev Pro",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.1"
+  }
+}
